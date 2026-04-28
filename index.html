@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Elemental Hand Control — Dual ice and fire orbs controlled by real-time hand gestures."/>
+  <meta name="theme-color" content="#05050e"/>
+  <title>Elemental — Dual Orbs</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<div id="app-container">
+
+  <!-- Webcam (CSS-mirrored) -->
+  <video id="webcam-video" autoplay playsinline muted></video>
+
+  <!-- Particle canvas overlay -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- ── Loading ──────────────────────────────────── -->
+  <div id="loading-overlay">
+    <div class="loading-card">
+      <h1>Elemental</h1>
+      <p class="subtitle">Dual Element Control</p>
+      <div class="dual-spinner">
+        <div class="spinner-orb ice"></div>
+        <div class="spinner-orb fire"></div>
+      </div>
+      <p id="status-text" class="status-text">Initializing…</p>
+    </div>
+  </div>
+
+  <!-- ── Permission ───────────────────────────────── -->
+  <div id="permission-overlay">
+    <div class="permission-card">
+      <div class="perm-icons">
+        <span class="elem-icon ice-icon">❄️</span>
+        <span class="vs-sep">✦</span>
+        <span class="elem-icon fire-icon">🔥</span>
+      </div>
+      <h2>Dual Element Control</h2>
+      <div class="perm-instructions">
+        <div class="instr-row">
+          <span class="instr-hand ice-text">Left Hand</span>
+          <span class="instr-arrow">→</span>
+          <span class="instr-desc">Ice / Frost Orb ❄️</span>
+        </div>
+        <div class="instr-row">
+          <span class="instr-hand fire-text">Right Hand</span>
+          <span class="instr-arrow">→</span>
+          <span class="instr-desc">Fire / Ember Orb 🔥</span>
+        </div>
+        <div class="instr-row instr-hint">
+          <span>🖐 Open → <strong>Burst</strong></span>
+          <span>✊ Fist → <strong>Compress</strong></span>
+          <span>↕ Depth → <strong>Size</strong></span>
+        </div>
+      </div>
+      <button id="btn-enable-camera" class="btn-summon">
+        ✦ &nbsp;Activate Elements
+      </button>
+    </div>
+  </div>
+
+  <!-- ── Error ────────────────────────────────────── -->
+  <div id="error-overlay">
+    <div class="error-card">
+      <h2>⚠ Something went wrong</h2>
+      <p id="error-message">An unexpected error occurred.</p>
+    </div>
+  </div>
+
+  <!-- ── HUD ──────────────────────────────────────── -->
+  <div id="hud">
+    <div class="hud-brand">✦ ELEMENTAL</div>
+    <div id="hud-fps" class="hud-fps">-- FPS</div>
+  </div>
+
+  <!-- ── Indicators (bottom) ──────────────────────── -->
+  <div id="hand-indicators">
+
+    <!-- Ice indicator -->
+    <div class="hand-card ice-card">
+      <div class="card-header">
+        <div id="dot-ice" class="status-dot ice-dot"></div>
+        <span class="elem-name ice-text">❄️ ICE</span>
+      </div>
+      <div id="label-ice" class="gesture-state ice-text">—</div>
+    </div>
+
+    <!-- Divider -->
+    <div class="vs-divider">VS</div>
+
+    <!-- Fire indicator -->
+    <div class="hand-card fire-card">
+      <div class="card-header">
+        <div id="dot-fire" class="status-dot fire-dot"></div>
+        <span class="elem-name fire-text">🔥 FIRE</span>
+      </div>
+      <div id="label-fire" class="gesture-state fire-text">—</div>
+    </div>
+
+  </div>
+
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
